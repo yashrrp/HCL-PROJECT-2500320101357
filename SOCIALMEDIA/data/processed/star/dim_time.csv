@@ -1,0 +1,14 @@
+hour_of_day,time_key,hour_label,day_part
+9,9,09:00 AM,Morning
+10,10,10:00 AM,Morning
+11,11,11:00 AM,Morning
+12,12,12:00 PM,Afternoon
+13,13,01:00 PM,Afternoon
+16,16,04:00 PM,Afternoon
+17,17,05:00 PM,Evening
+18,18,06:00 PM,Evening
+19,19,07:00 PM,Evening
+20,20,08:00 PM,Evening
+21,21,09:00 PM,Evening
+22,22,10:00 PM,Late Night
+23,23,11:00 PM,Late Night

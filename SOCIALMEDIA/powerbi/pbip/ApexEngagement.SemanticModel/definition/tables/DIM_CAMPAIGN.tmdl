@@ -1,0 +1,32 @@
+table DIM_CAMPAIGN
+	lineageTag: b423fa2b-ac5a-f6bd-b902-7624f9035bda
+
+	column campaign_key
+		dataType: int64
+		lineageTag: 51df21e2-ae75-237e-3d5c-2e38dee3aec3
+		summarizeBy: none
+		sourceColumn: campaign_key
+
+	column campaign_name
+		dataType: string
+		lineageTag: 0d571b98-31cf-9109-4285-43e2a4f95b06
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+	partition DIM_CAMPAIGN = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [campaign_key = Int64.Type, campaign_name = text],
+				        {
+				            {1, "Always-On"},
+				            {2, "Awards Night"},
+				            {3, "Playoffs"},
+				            {4, "Season Launch"},
+				            {5, "Transfer Window"}
+				        }
+				    )
+				in
+				    Source
+

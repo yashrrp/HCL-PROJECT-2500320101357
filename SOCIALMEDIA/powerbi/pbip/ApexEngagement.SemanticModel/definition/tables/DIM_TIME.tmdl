@@ -1,0 +1,54 @@
+table DIM_TIME
+	lineageTag: 10e0f6da-73b0-8a06-df7e-0561498107f7
+
+	column hour_of_day
+		dataType: int64
+		lineageTag: 173db8bd-4101-9609-4bd1-288c057606f1
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column time_key
+		dataType: int64
+		lineageTag: 161fd11e-2c7a-c7e0-4cb9-b1ff70217648
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour_label
+		dataType: string
+		lineageTag: 442df9ab-dcad-6865-3684-030a3273e75e
+		summarizeBy: none
+		sourceColumn: hour_label
+
+	column day_part
+		dataType: string
+		lineageTag: 07f5a431-6c06-e206-a8c4-c7d4fd24f5b4
+		summarizeBy: none
+		sourceColumn: day_part
+
+	partition DIM_TIME = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [hour_of_day = Int64.Type, time_key = Int64.Type, hour_label = text, day_part = text],
+				        {
+				            {9, 9, "09:00 AM", "Morning"},
+				            {10, 10, "10:00 AM", "Morning"},
+				            {11, 11, "11:00 AM", "Morning"},
+				            {12, 12, "12:00 PM", "Afternoon"},
+				            {13, 13, "01:00 PM", "Afternoon"},
+				            {16, 16, "04:00 PM", "Afternoon"},
+				            {17, 17, "05:00 PM", "Evening"},
+				            {18, 18, "06:00 PM", "Evening"},
+				            {19, 19, "07:00 PM", "Evening"},
+				            {20, 20, "08:00 PM", "Evening"},
+				            {21, 21, "09:00 PM", "Evening"},
+				            {22, 22, "10:00 PM", "Late Night"},
+				            {23, 23, "11:00 PM", "Late Night"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

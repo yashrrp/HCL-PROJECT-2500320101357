@@ -1,0 +1,259 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2c4b439d8e9cd918defa",
+  "position": {
+    "x": 24,
+    "y": 404,
+    "z": 1004,
+    "height": 292,
+    "width": 1020,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_CONTENT_TYPE"
+                    }
+                  },
+                  "Property": "content_type"
+                }
+              },
+              "queryRef": "DIM_CONTENT_TYPE.content_type",
+              "nativeQueryRef": "content_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_CONTENT_TYPE"
+                    }
+                  },
+                  "Property": "content_group"
+                }
+              },
+              "queryRef": "DIM_CONTENT_TYPE.content_group",
+              "nativeQueryRef": "content_group"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_POST_ENGAGEMENT"
+                    }
+                  },
+                  "Property": "Total Posts"
+                }
+              },
+              "queryRef": "FACT_POST_ENGAGEMENT.Total Posts",
+              "nativeQueryRef": "Total Posts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_POST_ENGAGEMENT"
+                    }
+                  },
+                  "Property": "Total Views"
+                }
+              },
+              "queryRef": "FACT_POST_ENGAGEMENT.Total Views",
+              "nativeQueryRef": "Total Views"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_POST_ENGAGEMENT"
+                    }
+                  },
+                  "Property": "Engagements per 1k Views"
+                }
+              },
+              "queryRef": "FACT_POST_ENGAGEMENT.Engagements per 1k Views",
+              "nativeQueryRef": "Engagements per 1k Views"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_POST_ENGAGEMENT"
+                    }
+                  },
+                  "Property": "Organic ER %"
+                }
+              },
+              "queryRef": "FACT_POST_ENGAGEMENT.Organic ER %",
+              "nativeQueryRef": "Organic ER %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Content types ranked'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6068979368b20dce2b54",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_CONTENT_TYPE"
+              }
+            },
+            "Property": "content_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0be5b3acf7f6eb599ed9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_CONTENT_TYPE"
+              }
+            },
+            "Property": "content_group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "119b2539deee1c6a316b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FACT_POST_ENGAGEMENT"
+              }
+            },
+            "Property": "Total Posts"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bf1ceed342a7c5679af0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FACT_POST_ENGAGEMENT"
+              }
+            },
+            "Property": "Total Views"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9d0b297fa61517314858",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FACT_POST_ENGAGEMENT"
+              }
+            },
+            "Property": "Engagements per 1k Views"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "98991063b11691fc11f3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FACT_POST_ENGAGEMENT"
+              }
+            },
+            "Property": "Organic ER %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

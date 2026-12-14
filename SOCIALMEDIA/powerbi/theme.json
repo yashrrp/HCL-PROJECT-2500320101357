@@ -1,0 +1,64 @@
+{
+  "name": "Apex Arena Media — Engagement",
+  "dataColors": [
+    "#2563EB",
+    "#0F766E",
+    "#F59E0B",
+    "#7C3AED",
+    "#DB2777",
+    "#0891B2",
+    "#65A30D",
+    "#B91C1C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#2563EB",
+  "secondaryBackground": "#F4F6FB",
+  "good": "#15803D",
+  "neutral": "#B45309",
+  "bad": "#B91C1C",
+  "maximum": "#1D4ED8",
+  "center": "#94A3B8",
+  "minimum": "#E2E8F0",
+  "textClasses": {
+    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#0F172A" },
+    "title": { "fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#0F172A" },
+    "header": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#64748B" },
+    "label": { "fontSize": 9, "fontFace": "Segoe UI", "color": "#64748B" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 10 }],
+        "visualHeader": [{ "show": false }],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#0F172A" } },
+            "fontSize": 12,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F4F6FB" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F4F6FB" } }, "transparency": 0 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{ "fontColor": { "solid": { "color": "#334155" } }, "fontSize": 11 }],
+        "header": [{ "fontColor": { "solid": { "color": "#64748B" } }, "fontSize": 9 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "fontSize": 9, "color": { "solid": { "color": "#64748B" } } }],
+        "calloutValue": [{ "fontSize": 24, "color": { "solid": { "color": "#0F172A" } } }]
+      }
+    }
+  }
+}

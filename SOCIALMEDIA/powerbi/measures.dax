@@ -1,0 +1,193 @@
+// =============================================================================
+//  Social Media Engagement Analysis — Apex Arena Media
+//  measures.dax : paste into Power BI Desktop (Modeling > New measure)
+//
+//  Model assumed: FACT_POST_ENGAGEMENT joined to DIM_DATE, DIM_TIME,
+//  DIM_PLATFORM, DIM_CONTENT_TYPE and DIM_CAMPAIGN (see BUILD_GUIDE.md).
+//  DIM_DATE must be marked as the date table.
+//
+//  Rule applied everywhere: a rate is a ratio of sums, never an average of
+//  rates. DIVIDE() returns BLANK when the denominator is missing, which is the
+//  correct answer for a zero-view post — not 0%.
+// =============================================================================
+
+
+// ---------------------------------------------------------------- base counts
+Total Posts = COUNTROWS ( FACT_POST_ENGAGEMENT )
+
+Posts With Reach =
+CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[views] > 0 )
+
+Zero Reach Posts =
+CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[zero_reach] = 1 )
+
+Zero Reach Rate % =
+DIVIDE ( [Zero Reach Posts], [Total Posts] ) * 100
+
+Total Views = SUM ( FACT_POST_ENGAGEMENT[views] )
+
+Total Impressions = SUM ( FACT_POST_ENGAGEMENT[impressions] )
+
+Total Engagements = SUM ( FACT_POST_ENGAGEMENT[total_engagements] )
+
+Total Likes = SUM ( FACT_POST_ENGAGEMENT[likes] )
+Total Comments = SUM ( FACT_POST_ENGAGEMENT[comments] )
+Total Shares = SUM ( FACT_POST_ENGAGEMENT[shares] )
+Total Saves = SUM ( FACT_POST_ENGAGEMENT[saves] )
+
+New Followers = SUM ( FACT_POST_ENGAGEMENT[new_followers] )
+
+Avg Views per Post =
+DIVIDE ( [Total Views], [Total Posts] )
+
+
+// ------------------------------------------------------------------ the KPI
+// Engagement rate: the definition the whole project hangs on.
+Pooled ER % =
+DIVIDE ( [Total Engagements], [Total Views] ) * 100
+
+Organic ER % =
+CALCULATE ( [Pooled ER %], FACT_POST_ENGAGEMENT[is_viral] = 0 )
+
+Viral ER % =
+CALCULATE ( [Pooled ER %], FACT_POST_ENGAGEMENT[is_viral] = 1 )
+
+Median Post ER % =
+MEDIAN ( FACT_POST_ENGAGEMENT[engagement_rate_pct] )
+
+Engagements per 1k Views =
+DIVIDE ( [Total Engagements], [Total Views] ) * 1000
+
+
+// -------------------------------------------------------------- the fan-out
+Amplification Rate % =
+DIVIDE ( [Total Shares], [Total Views] ) * 100
+
+Save Rate % =
+DIVIDE ( [Total Saves], [Total Views] ) * 100
+
+Comment Share of Engagement % =
+DIVIDE ( [Total Comments], [Total Engagements] ) * 100
+
+Follower Conversion % =
+DIVIDE ( [New Followers], [Total Views] ) * 100
+
+View Rate % =
+DIVIDE ( [Total Views], [Total Impressions] ) * 100
+
+
+// ------------------------------------------------------------- viral cohort
+Viral Posts =
+CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[is_viral] = 1 )
+
+Viral Reach Share % =
+DIVIDE (
+    CALCULATE ( [Total Views], FACT_POST_ENGAGEMENT[is_viral] = 1 ),
+    [Total Views]
+) * 100
+
+Viral Reach Concentration =
+// How many times more reach the average viral post gets than the average post.
+DIVIDE (
+    DIVIDE (
+        CALCULATE ( [Total Views], FACT_POST_ENGAGEMENT[is_viral] = 1 ),
+        [Viral Posts]
+    ),
+    DIVIDE ( [Total Views], [Total Posts] )
+)
+
+
+// ---------------------------------------------------------------- scheduling
+// Both measures return the single best slot by pooled ER, ready for a card.
+Best Posting Day =
+VAR ByDay =
+    ADDCOLUMNS (
+        SUMMARIZE ( DIM_DATE, DIM_DATE[day_name], DIM_DATE[day_of_week] ),
+        "@ER", CALCULATE ( [Organic ER %] )
+    )
+VAR Ranked = FILTER ( ByDay, NOT ISBLANK ( [@ER] ) )
+VAR Winner = TOPN ( 1, Ranked, [@ER], DESC )
+RETURN
+    CONCATENATEX ( Winner, DIM_DATE[day_name], ", " )
+
+Best Posting Hour =
+VAR ByHour =
+    ADDCOLUMNS (
+        SUMMARIZE ( DIM_TIME, DIM_TIME[hour_label], DIM_TIME[hour_of_day] ),
+        "@ER", CALCULATE ( [Organic ER %] )
+    )
+VAR Ranked = FILTER ( ByHour, NOT ISBLANK ( [@ER] ) )
+VAR Winner = TOPN ( 1, Ranked, [@ER], DESC )
+RETURN
+    CONCATENATEX ( Winner, DIM_TIME[hour_label], ", " )
+
+Best Day Uplift pp =
+// The gap between the best and worst weekday, in percentage points.
+VAR ByDay =
+    ADDCOLUMNS (
+        SUMMARIZE ( DIM_DATE, DIM_DATE[day_name] ),
+        "@ER", CALCULATE ( [Organic ER %] )
+    )
+VAR Ranked = FILTER ( ByDay, NOT ISBLANK ( [@ER] ) )
+VAR Best = MAXX ( Ranked, [@ER] )
+VAR Worst = MINX ( Ranked, [@ER] )
+RETURN Best - Worst
+
+Posts per Week =
+// Denominator = weeks that actually contain posts, not calendar weeks.
+DIVIDE ( [Total Posts], DISTINCTCOUNT ( DIM_DATE[iso_week] & "-" & DIM_DATE[year] ) )
+
+
+// ---------------------------------------------------------- content quality
+Content Types Ranked =
+// Used on a card: names the top content type for the current filter context.
+VAR ByType =
+    ADDCOLUMNS (
+        SUMMARIZE ( DIM_CONTENT_TYPE, DIM_CONTENT_TYPE[content_type] ),
+        "@ER", CALCULATE ( [Organic ER %] ),
+        "@Posts", CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[views] > 0 )
+    )
+VAR Eligible = FILTER ( ByType, [@Posts] >= 40 )
+VAR Winner = TOPN ( 1, Eligible, [@ER], DESC )
+RETURN CONCATENATEX ( Winner, DIM_CONTENT_TYPE[content_type], ", " )
+
+Avg Efficiency Index =
+// efficiency_index is computed in Python so BI and SQL cannot drift apart:
+// post ER / platform median ER * 100.
+AVERAGE ( FACT_POST_ENGAGEMENT[efficiency_index] )
+
+Over-performing Posts =
+CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[efficiency_index] >= 130 )
+
+
+// ------------------------------------------------------------------ trends
+ER MoM Change pp =
+VAR Current = [Organic ER %]
+VAR Prior =
+    CALCULATE ( [Organic ER %], DATEADD ( DIM_DATE[full_date], -1, MONTH ) )
+RETURN Current - Prior
+
+Views MoM Change % =
+VAR Current = [Total Views]
+VAR Prior = CALCULATE ( [Total Views], DATEADD ( DIM_DATE[full_date], -1, MONTH ) )
+RETURN DIVIDE ( Current - Prior, Prior ) * 100
+
+Rolling 3M ER % =
+CALCULATE (
+    [Organic ER %],
+    DATESINPERIOD ( DIM_DATE[full_date], MAX ( DIM_DATE[full_date] ), -3, MONTH )
+)
+
+
+// -------------------------------------------------------------- data quality
+Imputed Counter Posts =
+CALCULATE ( [Total Posts], FACT_POST_ENGAGEMENT[imputed_engagement] = 1 )
+
+Data Quality Flag =
+VAR Q = [Zero Reach Rate %] + DIVIDE ( [Imputed Counter Posts], [Total Posts] ) * 100
+RETURN
+    SWITCH ( TRUE (),
+        Q >= 2, "Review — data issues affect >2% of posts",
+        Q >= 1, "Watch — data issues between 1% and 2%",
+        "Healthy — data issues under 1%"
+    )

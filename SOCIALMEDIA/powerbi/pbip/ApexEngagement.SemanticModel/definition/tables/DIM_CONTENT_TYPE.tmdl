@@ -1,0 +1,43 @@
+table DIM_CONTENT_TYPE
+	lineageTag: 9e829738-a989-40f9-1507-a1d1b84dce3a
+
+	column content_key
+		dataType: int64
+		lineageTag: 835d4fbd-2a7b-6726-ae4d-d45aac903f8f
+		summarizeBy: none
+		sourceColumn: content_key
+
+	column content_type
+		dataType: string
+		lineageTag: 05027e0c-dba5-b529-3bb8-03039be8a3d5
+		summarizeBy: none
+		sourceColumn: content_type
+
+	column content_group
+		dataType: string
+		lineageTag: 216a55b0-4e96-8a81-5ed3-2601a73e6051
+		summarizeBy: none
+		sourceColumn: content_group
+
+	partition DIM_CONTENT_TYPE = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [content_key = Int64.Type, content_type = text, content_group = text],
+				        {
+				            {1, "Behind the Scenes", "Video"},
+				            {2, "Fan Poll", "Interactive"},
+				            {3, "Match Highlight", "Video"},
+				            {4, "Match Preview", "Editorial"},
+				            {5, "Meme & Reaction", "Editorial"},
+				            {6, "Player Interview", "Video"},
+				            {7, "Podcast Clip", "Audio-visual"},
+				            {8, "Unspecified", "Other"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

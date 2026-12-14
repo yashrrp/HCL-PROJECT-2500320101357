@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# local tooling / scratch
+.tmp/
+logs/
+node_modules/
+package-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# SQL*Loader output
+*.bad
+*.log
+
+# Power BI Desktop local state (regenerated on every open, never shared)
+powerbi/pbip/**/.pbi/
+powerbi/pbip/**/cache.abf

@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 08-12-2026 11:27:42.
+queryGroup 'Query Errors - 08-12-2026 11:27:42'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["FACT_POST_ENGAGEMENT","DIM_DATE","DIM_TIME","DIM_PLATFORM","DIM_CONTENT_TYPE","DIM_CAMPAIGN","Errors in DIM_DATE"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FACT_POST_ENGAGEMENT
+ref table DIM_DATE
+ref table DIM_TIME
+ref table DIM_PLATFORM
+ref table DIM_CONTENT_TYPE
+ref table DIM_CAMPAIGN
+

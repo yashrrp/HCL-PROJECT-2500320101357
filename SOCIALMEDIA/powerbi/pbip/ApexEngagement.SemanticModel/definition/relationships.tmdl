@@ -1,0 +1,20 @@
+relationship 671b4f68-9d94-cec0-ed33-d53b10d6dbbd
+	fromColumn: FACT_POST_ENGAGEMENT.date_key
+	toColumn: DIM_DATE.date_key
+
+relationship e855629f-77a5-ecdd-ab4e-9bc5642932d4
+	fromColumn: FACT_POST_ENGAGEMENT.time_key
+	toColumn: DIM_TIME.time_key
+
+relationship 484b8a1a-83e9-6f74-3dac-fa2c170adb5a
+	fromColumn: FACT_POST_ENGAGEMENT.platform_key
+	toColumn: DIM_PLATFORM.platform_key
+
+relationship ce131479-eb4a-31de-c7da-9b476a8dd2be
+	fromColumn: FACT_POST_ENGAGEMENT.content_key
+	toColumn: DIM_CONTENT_TYPE.content_key
+
+relationship b1d7620d-1885-7d6c-ed1f-61ef17c51426
+	fromColumn: FACT_POST_ENGAGEMENT.campaign_key
+	toColumn: DIM_CAMPAIGN.campaign_key
+

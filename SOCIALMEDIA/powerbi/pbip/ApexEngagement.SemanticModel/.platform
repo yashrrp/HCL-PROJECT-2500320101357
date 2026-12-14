@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ApexEngagement"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "adf9c19e-c9c0-31e6-9b6f-ed6c603d03fb"
+  }
+}

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Arena Media — Social Media Engagement Dashboard</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink-soft:#334155; --muted:#64748b; --line:#e2e8f0;
+    --page:#f4f6fb; --card:#ffffff; --navy:#0b1b33; --navy-2:#15325c;
+    --accent:#2563eb; --accent-soft:#dbeafe; --teal:#0f766e;
+    --warn:#b45309; --bad:#b91c1c; --good:#15803d;
+    --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page); color:var(--ink); font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 20px 56px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 60%,#1d4b8f 100%);
+    color:#e8eefb; padding:26px 20px 22px; border-bottom:3px solid #f59e0b;
+  }
+  .head-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+  .brand{display:flex;gap:14px;align-items:center}
+  .mark{
+    width:44px;height:44px;border-radius:12px;background:#f59e0b;color:#0b1b33;
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.5px;
+  }
+  h1{margin:0;font-size:22px;letter-spacing:-.3px;font-weight:700}
+  .sub{margin:2px 0 0;color:#a9bfe0;font-size:13px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:5px 11px;font-size:11.5px;color:#dbe6f8;letter-spacing:.2px
+  }
+  .pill b{color:#fff;font-weight:650}
+
+  /* ---------- filter bar ---------- */
+  .filters{
+    position:sticky;top:0;z-index:20;background:rgba(244,246,251,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    margin:0 -20px 22px;padding:12px 20px;
+  }
+  .filter-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .fgroup{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .flabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-right:2px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+    padding:5px 11px;font-size:12.5px;cursor:pointer;transition:.14s;font-family:inherit;
+  }
+  .chip:hover{border-color:#b7c4dc;background:#f8fafc}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  select{
+    border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 9px;
+    font-size:12.5px;color:var(--ink);font-family:inherit;cursor:pointer;
+  }
+  .spacer{flex:1}
+  .reset{border:none;background:none;color:var(--accent);font-size:12.5px;cursor:pointer;font-weight:600;padding:5px 2px}
+  .reset:hover{text-decoration:underline}
+
+  /* ---------- cards ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px;margin-bottom:18px}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden
+  }
+  .kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
+  .kpi.alt::before{background:var(--teal)}
+  .kpi.warn::before{background:#f59e0b}
+  .kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:26px;font-weight:750;letter-spacing:-.7px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:980px){.grid,.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px 14px;box-shadow:var(--shadow);min-width:0
+  }
+  .card h2{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.1px}
+  .card .cap{margin:2px 0 14px;font-size:11.5px;color:var(--muted)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  svg{display:block;width:100%;overflow:visible}
+  text{font-family:inherit}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+    cursor:pointer;user-select:none;font-weight:700;background:#fbfcfe;position:sticky;top:0
+  }
+  th:hover{color:var(--ink)}
+  th .arrow{color:var(--accent)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#f8fafc;cursor:pointer}
+  .ttl{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft)}
+  .tag{
+    display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;
+    background:#eef2f8;color:var(--ink-soft)
+  }
+  .tag.viral{background:#fee2e2;color:#991b1b}
+  .tag.zero{background:#e2e8f0;color:#475569}
+  .tag.yt{background:#fee2e2;color:#991b1b}
+  .tag.ig{background:#fce7f3;color:#9d174d}
+  .tag.tt{background:#e0f2fe;color:#075985}
+  .tag.xx{background:#e2e8f0;color:#334155}
+
+  /* ---------- drill-down drawer ---------- */
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(460px,92vw);background:#fff;
+    border-left:1px solid var(--line);box-shadow:-16px 0 40px rgba(15,23,42,.16);
+    transform:translateX(102%);transition:transform .22s ease;z-index:60;display:flex;flex-direction:column
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .drawer-head h3{margin:0;font-size:15px}
+  .drawer-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .drawer-body{overflow:auto;padding:8px 20px 24px}
+  .x{border:none;background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer;color:var(--ink-soft)}
+  .x:hover{background:#e2e8f0}
+  .drow{padding:11px 0;border-bottom:1px solid var(--line)}
+  .drow b{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+  .drow span{font-size:11.5px;color:var(--muted)}
+  .drow .metrics{margin-top:4px;display:flex;gap:12px;font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink-soft)}
+  .backdrop{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+
+  /* ---------- misc ---------- */
+  .dq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;margin-top:4px}
+  .dq div{font-size:12px;color:var(--muted)}
+  .dq b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+  .note{
+    margin-top:20px;padding:12px 15px;border-left:3px solid #f59e0b;background:#fffbeb;
+    border-radius:0 10px 10px 0;font-size:12px;color:#78350f
+  }
+  footer{margin-top:26px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  code{background:#eef2f8;padding:1px 5px;border-radius:5px;font-size:11.5px}
+  .empty{padding:26px 4px;color:var(--muted);font-size:12.5px;text-align:center}
+  .legend{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--muted);margin-top:8px}
+  .scale{display:flex;align-items:center;gap:6px}
+  .scale i{display:block;width:14px;height:10px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="mark">AA</div>
+      <div>
+        <h1>Apex Arena Media — Social Media Engagement</h1>
+        <p class="sub">Post-level engagement, scheduling windows and content performance</p>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="filters">
+    <div class="filter-inner" id="filterbar"></div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Engagement rate by month</h2>
+          <p class="cap">Pooled ER = total engagements ÷ total views. Viral posts are included or excluded with the cohort filter above.</p>
+        </div>
+      </div>
+      <div id="trend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Publishing heatmap</h2>
+          <p class="cap">Pooled ER by weekday × hour. Viral outliers are always excluded here — one lucky night should not define the schedule.</p>
+        </div>
+      </div>
+      <div id="heat"></div>
+      <div class="legend">
+        <span>Lower ER</span>
+        <div class="scale" id="scale"></div>
+        <span>Higher ER</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Platform scorecard</h2>
+          <p class="cap">Click a bar to filter the whole dashboard to that platform.</p>
+        </div>
+      </div>
+      <div id="platforms"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Content type ranking</h2>
+          <p class="cap">Organic posts only, minimum 40 posts per type. Click a bar to filter.</p>
+        </div>
+      </div>
+      <div id="contents"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="grid-column:1/-1">
+      <div class="card-head">
+        <div>
+          <h2>Top posts</h2>
+          <p class="cap">Click a column header to re-sort; click a row for the full post record.</p>
+        </div>
+      </div>
+      <div style="max-height:380px;overflow:auto;margin-top:10px">
+        <table id="posts"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Data quality behind these numbers</h2>
+    <p class="cap">Every figure above is computed only from posts that survived these rules.</p>
+    <div class="dq" id="dq"></div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <footer>
+    <span id="foot-left"></span>
+    <span>Built from <code>dashboard/payload.json</code> · <a href="../reports/data_quality_report.md" style="color:var(--accent)">data-quality report</a></span>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drawer-title">Drill-down</h3>
+      <p id="drawer-sub"></p>
+    </div>
+    <button class="x" id="drawer-close" aria-label="Close drill-down">×</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script>
+const C = {
+  date:0, hour:1, plat:2, cont:3, camp:4, views:5, eng:6,
+  likes:7, comments:8, shares:9, saves:10, er:11, viral:12,
+  zero:13, imputed:14, fconv:15, id:16, title:17
+};
+const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const HOURS = [9,10,11,12,13,16,17,18,19,20,21,22,23];
+const state = { platforms:null, contents:null, year:"all", cohort:"all", sort:"er", sortDir:"desc", drill:null };
+
+let DATA, ROWS, PLAT = {}, CONT = {}, CAMP = {}, DATES = {};
+let PREV = []; // previous month values for trend delta
+
+const fmtInt = n => n.toLocaleString("en-US");
+const fmtCompact = n => n >= 1e9 ? (n/1e9).toFixed(2)+"B"
+  : n >= 1e6 ? (n/1e6).toFixed(2)+"M"
+  : n >= 1e3 ? (n/1e3).toFixed(1)+"k" : String(n);
+const fmtPct = (n,d=2) => (n==null||Number.isNaN(n)) ? "—" : n.toFixed(d)+"%";
+
+/* ---------------- data load ---------------- */
+fetch("./payload.json")
+  .then(r => { if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+  .then(p => {
+    DATA = p; ROWS = p.rows;
+    p.dimensions.platforms.forEach(d => PLAT[d.platform_key] = d.platform_name);
+    p.dimensions.contents.forEach(d => CONT[d.content_key] = d.content_type);
+    p.dimensions.campaigns.forEach(d => CAMP[d.campaign_key] = d.campaign_name);
+    p.dimensions.dates.forEach(d => DATES[d.date_key] = d);
+    boot();
+  })
+  .catch(err => {
+    document.getElementById("kpis").innerHTML =
+      '<div class="empty">Could not load <code>dashboard/payload.json</code> (' + err.message + '). ' +
+      'Serve the project root over HTTP, e.g. <code>python3 -m http.server 3000</code>.</div>';
+  });
+
+function boot(){
+  const m = DATA.meta;
+  document.getElementById("meta").innerHTML = [
+    `<span class="pill">Window <b>${m.window.start} → ${m.window.end}</b></span>`,
+    `<span class="pill"><b>${fmtInt(ROWS.length)}</b> published posts</span>`,
+    `<span class="pill">Formula <b>ER = eng ÷ views</b></span>`,
+    `<span class="pill">Viral rule <b>robust z ≥ 3.5</b></span>`
+  ].join("");
+  document.getElementById("foot-left").textContent =
+    `${m.brand} · generated ${m.generated_at.slice(0,10)} · ${m.formula} · ${m.viral_rule}`;
+  buildFilters();
+  render();
+}
+
+/* ---------------- filters ---------------- */
+function buildFilters(){
+  const bar = document.getElementById("filterbar");
+  const pkeys = [...new Set(ROWS.map(r => r[C.plat]))];
+  const ckeys = [...new Set(ROWS.map(r => r[C.cont]))];
+  const years = [...new Set(ROWS.map(r => String(r[C.date]).slice(0,4)))].sort();
+
+  bar.innerHTML = `
+    <div class="fgroup">
+      <span class="flabel">Platform</span>
+      <button class="chip" data-kind="plat" data-key="all" aria-pressed="true">All</button>
+      ${pkeys.map(k => `<button class="chip" data-kind="plat" data-key="${k}" aria-pressed="false">${PLAT[k]||"Unspecified"}</button>`).join("")}
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Content</span>
+      <button class="chip" data-kind="cont" data-key="all" aria-pressed="true">All</button>
+      ${ckeys.map(k => `<button class="chip" data-kind="cont" data-key="${k}" aria-pressed="false">${CONT[k]||"Unspecified"}</button>`).join("")}
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Year</span>
+      <select id="year-select">
+        <option value="all">All years</option>
+        ${years.map(y => `<option value="${y}">${y}</option>`).join("")}
+      </select>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Cohort</span>
+      <button class="chip" data-kind="cohort" data-key="all" aria-pressed="true">All posts</button>
+      <button class="chip" data-kind="cohort" data-key="organic" aria-pressed="false">Organic only</button>
+      <button class="chip" data-kind="cohort" data-key="viral" aria-pressed="false">Viral only</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="reset" id="reset">Reset filters</button>
+  `;
+
+  bar.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+    const kind = btn.dataset.kind, key = btn.dataset.key;
+    if(kind === "cohort"){ state.cohort = key; }
+    else if(key === "all"){ state[kind === "plat" ? "platforms" : "contents"] = null; }
+    else {
+      const prop = kind === "plat" ? "platforms" : "contents";
+      const numKey = Number(key);
+      let set = state[prop] ? new Set(state[prop]) : new Set();
+      set.has(numKey) ? set.delete(numKey) : set.add(numKey);
+      state[prop] = set.size ? [...set] : null;
+    }
+    syncChips(); render();
+  }));
+
+  document.getElementById("year-select").addEventListener("change", e => {
+    state.year = e.target.value; render();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    state.platforms = null; state.contents = null; state.year = "all"; state.cohort = "all";
+    document.getElementById("year-select").value = "all";
+    syncChips(); render();
+  });
+}
+
+function syncChips(){
+  document.querySelectorAll("#filterbar .chip").forEach(btn => {
+    const kind = btn.dataset.kind, key = btn.dataset.key;
+    let on;
+    if(kind === "cohort") on = state.cohort === key;
+    else if(key === "all") on = state[kind === "plat" ? "platforms" : "contents"] === null;
+    else on = (state[kind === "plat" ? "platforms" : "contents"] || []).includes(Number(key));
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+/* ---------------- filtering ---------------- */
+function filtered(){
+  const ps = state.platforms, cs = state.contents, y = state.year;
+  return ROWS.filter(r => {
+    if(ps && !ps.includes(r[C.plat])) return false;
+    if(cs && !cs.includes(r[C.cont])) return false;
+    if(y !== "all" && String(r[C.date]).slice(0,4) !== y) return false;
+    if(state.cohort === "organic" && r[C.viral]) return false;
+    if(state.cohort === "viral" && !r[C.viral]) return false;
+    return true;
+  });
+}
+
+const pooled = rows => {
+  const reach = rows.filter(r => r[C.views] > 0);
+  const v = reach.reduce((a,r) => a + r[C.views], 0);
+  const e = reach.reduce((a,r) => a + r[C.eng], 0);
+  return v ? e / v * 100 : null;
+};
+const median = arr => {
+  const a = arr.filter(x => x != null).sort((x,y)=>x-y);
+  if(!a.length) return null;
+  return a.length % 2 ? a[(a.length-1)/2] : (a[a.length/2-1]+a[a.length/2])/2;
+};
+function groupBy(rows, keyFn){
+  const map = new Map();
+  rows.forEach(r => { const k = keyFn(r); if(!map.has(k)) map.set(k, []); map.get(k).push(r); });
+  return map;
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const rows = filtered();
+  renderKpis(rows);
+  renderTrend(rows);
+  renderHeat(rows);
+  renderPlatforms(rows);
+  renderContents(rows);
+  renderPosts(rows);
+  renderDq();
+}
+
+function renderKpis(rows){
+  const reach = rows.filter(r => r[C.views] > 0);
+  const views = rows.reduce((a,r)=>a+r[C.views],0);
+  const eng = rows.reduce((a,r)=>a+r[C.eng],0);
+  const viralViews = rows.filter(r=>r[C.viral]).reduce((a,r)=>a+r[C.views],0);
+  const fconv = views ? rows.reduce((a,r)=>a + (r[C.fconv]||0)*r[C.views], 0)/views : null;
+  const cards = [
+    {k:"Posts in view", v:fmtInt(rows.length), n:`${fmtInt(reach.length)} with reach · ${fmtInt(rows.length-reach.length)} zero-reach`, cls:""},
+    {k:"Total views", v:fmtCompact(views), n:`${fmtInt(views)} impressions of reach`, cls:""},
+    {k:"Total engagements", v:fmtCompact(eng), n:"likes + comments + shares + saves", cls:""},
+    {k:"Pooled ER", v:fmtPct(pooled(rows)), n:"engagements ÷ views", cls:"alt"},
+    {k:"Median post ER", v:fmtPct(median(reach.map(r=>r[C.er]))), n:"typical post, not the average", cls:"alt"},
+    {k:"Viral reach share", v:fmtPct(views ? viralViews/views*100 : null), n:`${rows.filter(r=>r[C.viral]).length} posts flagged viral`, cls:"warn"},
+    {k:"Follower conversion", v:fmtPct(fconv,3), n:"new followers ÷ views", cls:"alt"}
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(c =>
+    `<div class="kpi ${c.cls}"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="n">${c.n}</div></div>`
+  ).join("");
+}
+
+function renderTrend(rows){
+  const host = document.getElementById("trend");
+  const organic = rows.filter(r => !r[C.viral] && r[C.views] > 0);
+  const map = groupBy(organic, r => String(r[C.date]).slice(0,6));
+  const pts = [...map.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([ym,g]) => ({
+    ym, er: pooled(g), posts: g.length, views: g.reduce((a,r)=>a+r[C.views],0)
+  }));
+  if(pts.length < 2){ host.innerHTML = '<div class="empty">Not enough months in this selection.</div>'; return; }
+
+  const W = 720, H = 268, m = {t:14,r:18,b:34,l:46};
+  const vals = pts.map(p=>p.er), lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max(0.15, (hi-lo)*0.18), y0 = Math.max(0, lo-pad), y1 = hi+pad;
+  const x = i => m.l + i*(W-m.l-m.r)/(pts.length-1);
+  const y = v => m.t + (1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+  const line = pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p.er).toFixed(1)}`).join(" ");
+  const area = `${line} L${x(pts.length-1).toFixed(1)},${H-m.b} L${m.l},${H-m.b} Z`;
+  const ticks = 4, grid = [];
+  for(let i=0;i<=ticks;i++){
+    const v = y0 + (y1-y0)*i/ticks, yy = y(v);
+    grid.push(`<line x1="${m.l}" y1="${yy.toFixed(1)}" x2="${W-m.r}" y2="${yy.toFixed(1)}" stroke="#eef2f7"/>
+      <text x="${m.l-8}" y="${(yy+3.5).toFixed(1)}" font-size="10" fill="#94a3b8" text-anchor="end">${v.toFixed(1)}%</text>`);
+  }
+  const maxIdx = vals.indexOf(hi), minIdx = vals.indexOf(lo);
+  if(!pts.length){ host.innerHTML = '<div class="empty">No organic posts in this selection.</div>'; return; }
+  const labels = pts.map((p,i) => (i % Math.ceil(pts.length/12) === 0 || i===pts.length-1)
+    ? `<text x="${x(i).toFixed(1)}" y="${H-12}" font-size="10" fill="#94a3b8" text-anchor="middle">${p.ym.slice(2)}</text>` : "").join("");
+  const dots = pts.map((p,i)=>{
+    const r = (i===maxIdx||i===minIdx) ? 4.5 : 2.6;
+    const fill = (i===maxIdx) ? "#0f766e" : (i===minIdx) ? "#b91c1c" : "#2563eb";
+    return `<circle cx="${x(i).toFixed(1)}" cy="${y(p.er).toFixed(1)}" r="${r}" fill="${fill}">
+      <title>${p.ym} · ER ${p.er.toFixed(2)}% · ${p.posts} posts · ${fmtCompact(p.views)} views</title></circle>`;
+  }).join("");
+  const last = pts[pts.length-1], first = pts[0];
+  const delta = last.er - first.er;
+  const badge = `<tspan fill="${delta>=0?'#15803d':'#b91c1c'}" font-weight="700">
+      ${delta>=0?"▲":"▼"} ${Math.abs(delta).toFixed(2)} pp</tspan>`;
+
+  host.innerHTML = `
+    <div style="display:flex;gap:16px;align-items:baseline;margin-bottom:4px">
+      <div style="font-size:22px;font-weight:750;letter-spacing:-.5px">${last.er.toFixed(2)}%</div>
+      <div style="font-size:11.5px;color:#64748b">latest month ${last.ym} · ${badge} vs ${first.ym}</div>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Engagement rate by month">
+      <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#2563eb" stop-opacity=".20"/>
+        <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+      </linearGradient></defs>
+      ${grid.join("")}
+      <path d="${area}" fill="url(#g1)"/>
+      <path d="${line}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+      ${dots}${labels}
+    </svg>
+    <div class="legend"><span>Peak <b style="color:#0f766e">${hi.toFixed(2)}%</b> (${pts[maxIdx].ym})</span>
+      <span>Trough <b style="color:#b91c1c">${lo.toFixed(2)}%</b> (${pts[minIdx].ym})</span>
+      <span>${pts.length} months</span></div>`;
+}
+
+function heatColor(t){
+  const c0 = [238,242,247], c1 = [29,78,216];
+  const rgb = c0.map((c,i)=>Math.round(c + (c1[i]-c)*(t)));
+  return `rgb(${rgb.join(",")})`;
+}
+
+function renderHeat(rows){
+  const host = document.getElementById("heat");
+  const organic = rows.filter(r => !r[C.viral] && r[C.views] > 0);
+  if(!organic.length){ host.innerHTML = '<div class="empty">No organic posts in this selection — the schedule view needs them.</div>'; return; }
+
+  const cell = groupBy(organic, r => dayOf(r) + "|" + r[C.hour]);
+  const cells = new Map();
+  cell.forEach((g,k) => { if(g.length >= 5) cells.set(k, {er: pooled(g), n: g.length}); });
+  if(!cells.size){ host.innerHTML = '<div class="empty">Too few posts per slot to build a heatmap for this selection.</div>'; return; }
+
+  const vals = [...cells.values()].map(c=>c.er);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const CW = 27, CH = 25, L = 44, T = 20;
+  let bestKey = null, best = -1;
+  cells.forEach((c,k)=>{ if(c.er>best){best=c.er;bestKey=k;} });
+  const svg = [];
+  svg.push(`<svg viewBox="0 0 ${L + HOURS.length*CW + 4} ${T + DOW.length*CH + 22}" role="img" aria-label="Engagement rate by weekday and hour">`);
+  HOURS.forEach((h,i) => svg.push(`<text x="${L + i*CW + CW/2}" y="12" font-size="9.5" fill="#94a3b8" text-anchor="middle">${h}</text>`));
+  DOW.forEach((d,di) => {
+    svg.push(`<text x="${L-8}" y="${T + di*CH + CH/2 + 3.5}" font-size="10" fill="#64748b" text-anchor="end">${d}</text>`);
+    HOURS.forEach((h,hi) => {
+      const c = cells.get(d+"|"+h);
+      const norm = c ? (hi===lo ? 0.55 : (c.er-lo)/(hi-lo)) : 0;
+      svg.push(`<rect x="${L + hi*CW + 1}" y="${T + di*CH + 1}" width="${CW-2}" height="${CH-2}" rx="3"
+        fill="${c ? heatColor(0.10 + 0.90*norm) : "#f1f5f9"}"
+        ${bestKey===d+"|"+h ? 'stroke="#f59e0b" stroke-width="1.8"' : ''}>
+        ${c ? `<title>${d} ${h}:00 · ER ${c.er.toFixed(2)}% · ${c.n} posts</title>` : '<title>Not enough posts</title>'}
+        </rect>`);
+    });
+  });
+  svg.push(`</svg>`);
+  const bk = bestKey ? bestKey.split("|") : ["—","—"];
+  host.innerHTML = svg.join("") + `
+    <div class="legend">
+      <span>Best slot <b style="color:#b45309">${bk[0]} ${String(bk[1]).padStart(2,"0")}:00</b> at ${best.toFixed(2)}% ER</span>
+      <span>Cells need ≥ 5 posts</span>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:#64748b">
+      Click any cell to drill into the posts published in that slot.
+    </div>`;
+  host.querySelectorAll("rect").forEach((rect,i) => {
+    const di = Math.floor(i / HOURS.length), hi = i % HOURS.length;
+    rect.style.cursor = "pointer";
+    rect.addEventListener("click", () => drillSlot(DOW[di], HOURS[hi], organic));
+  });
+}
+function dayOf(r){
+  const s = String(r[C.date]);
+  return DOW[(new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8)).getDay()+6)%7];
+}
+
+function renderPlatforms(rows){
+  const host = document.getElementById("platforms");
+  const map = groupBy(rows, r => r[C.plat]);
+  const items = [...map.entries()].map(([k,g]) => ({
+    key: k, name: PLAT[k] || "Unspecified", er: pooled(g), posts: g.length,
+    views: g.reduce((a,r)=>a+r[C.views],0)
+  })).sort((a,b)=>(b.er||0)-(a.er||0));
+  if(!items.length){ host.innerHTML = '<div class="empty">No posts in this selection.</div>'; return; }
+
+  const W = 520, rowH = 42, H = items.length*rowH + 8, L = 92, R = 62;
+  const max = Math.max(...items.map(i=>i.er||0)) * 1.08 || 1;
+  const bars = items.map((it,i) => {
+    const y = i*rowH + 6, w = (W-L-R) * (it.er||0)/max;
+    const on = state.platforms && state.platforms.includes(it.key);
+    return `
+      <g class="pbar" data-key="${it.key}" style="cursor:pointer">
+        <text x="0" y="${y+14}" font-size="12" fill="${on?'#2563eb':'#0f172a'}" font-weight="${on?700:600}">${it.name}</text>
+        <rect x="${L}" y="${y+3}" width="${W-L-R}" height="18" rx="4" fill="#f1f5f9"/>
+        <rect x="${L}" y="${y+3}" width="${Math.max(w,1).toFixed(1)}" height="18" rx="4" fill="${on?'#1d4ed8':'#3b82f6'}"/>
+        <text x="${L + w + 7}" y="${y+16.5}" font-size="11.5" font-weight="700" fill="#0f172a">${it.er.toFixed(2)}%</text>
+        <text x="${L}" y="${y+33.5}" font-size="10" fill="#94a3b8">${fmtInt(it.posts)} posts · ${fmtCompact(it.views)} views</text>
+        <title>${it.name}: ${it.er.toFixed(2)}% pooled ER over ${it.posts} posts</title>
+      </g>`;
+  }).join("");
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Platform scorecard">${bars}</svg>`;
+  host.querySelectorAll(".pbar").forEach(g => g.addEventListener("click", () => {
+    const k = Number(g.dataset.key);
+    state.platforms = (state.platforms && state.platforms.length===1 && state.platforms[0]===k) ? null : [k];
+    syncChips(); render();
+  }));
+}
+
+function renderContents(rows){
+  const host = document.getElementById("contents");
+  const organic = rows.filter(r => !r[C.viral] && r[C.views] > 0);
+  const map = groupBy(organic, r => r[C.cont]);
+  const items = [...map.entries()].filter(([,g]) => g.length >= 40).map(([k,g]) => ({
+    key: k, name: CONT[k] || "Unspecified", er: pooled(g), posts: g.length,
+    eng: g.reduce((a,r)=>a+r[C.eng],0)
+  })).sort((a,b)=>b.er-a.er);
+  if(!items.length){ host.innerHTML = '<div class="empty">No content type has 40+ organic posts in this selection.</div>'; return; }
+
+  const W = 520, rowH = 38, H = items.length*rowH + 10, L = 132, R = 58;
+  const max = Math.max(...items.map(i=>i.er)) * 1.06 || 1;
+  const bars = items.map((it,i) => {
+    const y = i*rowH + 6, w = (W-L-R)*it.er/max;
+    const on = state.contents && state.contents.includes(it.key);
+    return `<g class="cbar" data-key="${it.key}" style="cursor:pointer">
+      <text x="0" y="${y+15}" font-size="12" fill="${on?'#0f766e':'#0f172a'}" font-weight="${on?700:600}">${it.name}</text>
+      <rect x="${L}" y="${y+4}" width="${W-L-R}" height="17" rx="4" fill="#f1f5f9"/>
+      <rect x="${L}" y="${y+4}" width="${Math.max(w,1).toFixed(1)}" height="17" rx="4" fill="${it.er===items[0].er?'#0f766e':(on?'#0f766e':'#14b8a6')}"/>
+      <text x="${L+w+7}" y="${y+17}" font-size="11.5" font-weight="700" fill="#0f172a">${it.er.toFixed(2)}%</text>
+      <text x="${L}" y="${y+31.5}" font-size="10" fill="#94a3b8">${fmtInt(it.posts)} posts · ${fmtCompact(it.eng)} engagements</text>
+      <title>${it.name}: ${it.er.toFixed(2)}% pooled ER, ${it.posts} organic posts</title></g>`;
+  }).join("");
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Content type ranking">${bars}</svg>`;
+  host.querySelectorAll(".cbar").forEach(g => g.addEventListener("click", () => {
+    const k = Number(g.dataset.key);
+    state.contents = (state.contents && state.contents.length===1 && state.contents[0]===k) ? null : [k];
+    syncChips(); render();
+  }));
+}
+
+function renderPosts(rows){
+  const reach = rows.filter(r => r[C.views] >= 50000);
+  const key = state.sort, dir = state.sortDir === "desc" ? -1 : 1;
+  const val = r => key === "er" ? r[C.er] : key === "views" ? r[C.views] : key === "eng" ? r[C.eng] : r[C.date];
+  const sorted = [...reach].sort((a,b) => (val(a)-val(b))*dir).slice(0,40);
+  const cols = [["id","Post","text"],["plat","Platform",""],["cont","Type",""],["date","Date","num"],
+                ["views","Views","num"],["eng","Engagements","num"],["er","ER","num"]];
+  const head = cols.map(([k,label]) => {
+    const active = state.sort === k;
+    return `<th data-sort="${k}">${label}${active?` <span class="arrow">${state.sortDir==="desc"?"↓":"↑"}</span>`:""}</th>`;
+  }).join("");
+  const body = sorted.map(r => {
+    const tag = r[C.viral] ? '<span class="tag viral">viral</span>'
+      : r[C.zero] ? '<span class="tag zero">0 views</span>' : "";
+    const pcls = {YouTube:"yt",Instagram:"ig",TikTok:"tt",X:"xx"}[PLAT[r[C.plat]]] || "";
+    return `<tr data-id="${r[C.id]}">
+      <td><span class="ttl">${escapeHtml(r[C.title])}</span> ${tag}</td>
+      <td><span class="tag ${pcls}">${PLAT[r[C.plat]]||"—"}</span></td>
+      <td>${CONT[r[C.cont]]||"—"}</td>
+      <td class="num">${fmtDate(r[C.date])}</td>
+      <td class="num">${fmtInt(r[C.views])}</td>
+      <td class="num">${fmtInt(r[C.eng])}</td>
+      <td class="num"><b>${r[C.er]==null?"—":r[C.er].toFixed(2)+"%"}</b></td>
+    </tr>`;
+  }).join("");
+
+  const t = document.getElementById("posts");
+  t.innerHTML = `<thead><tr>${head}</tr></thead>
+    <tbody>${body || `<tr><td colspan="7" class="empty">No posts with 50k+ views in this selection.</td></tr>`}</tbody>`;
+  t.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if(state.sort === k) state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+    else { state.sort = k; state.sortDir = k === "date" ? "desc" : "desc"; }
+    renderPosts(rows);
+  }));
+  t.querySelectorAll("tbody tr[data-id]").forEach(tr => tr.addEventListener("click", () => {
+    openDrawer("Post detail", tr.dataset.id, rows);
+  }));
+}
+
+function fmtDate(key){
+  const s = String(key);
+  const m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${+s.slice(6,8)} ${m[+s.slice(4,6)-1]} ${s.slice(0,4)}`;
+}
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderDq(){
+  const dq = (DATA.meta.dq) || {};
+  const reasons = dq.quarantine_reasons || {};
+  const items = [
+    ["Raw export rows", dq.rows_in_export],
+    ["Published & analysed", dq.posts_published_analysed],
+    ["Quarantined rows", dq.posts_quarantined],
+    ["Deleted / removed", reasons.deleted_post],
+    ["Duplicate rows removed", reasons.duplicate_post_id_rows_removed],
+    ["Zero-view posts kept", dq.zero_reach_posts],
+    ["Viral outliers labelled", dq.viral_posts],
+    ["Label variants fixed", (dq.platform_label_variants_fixed||0) + (dq.content_label_variants_fixed||0)],
+    ["Missing counters imputed", dq.posts_with_imputed_counters]
+  ];
+  document.getElementById("dq").innerHTML = items.map(([k,v]) =>
+    `<div><b>${v==null?"—":fmtInt(v)}</b>${k}</div>`).join("");
+  document.getElementById("note").textContent =
+    "Zero-view posts are kept and flagged, never silently deleted: they stay in volume counts but never enter a rate denominator. " +
+    "Deleted and removed posts are quarantined because their content no longer exists. Viral posts are labelled with a robust z-score " +
+    "(median/MAD of log10 views) rather than dropped, and schedule analysis excludes them so one lucky night cannot define the best posting time.";
+}
+
+/* ---------------- drill-down ---------------- */
+function drillSlot(day, hour, rows){
+  const list = rows.filter(r => dayOf(r) === day && r[C.hour] === hour);
+  openDrawer(`Drill-down — ${day} ${String(hour).padStart(2,"0")}:00`, null, list,
+    `${list.length} posts · pooled ER ${pooled(list).toFixed(2)}%`);
+}
+function openDrawer(title, postId, rows, sub){
+  const list = postId ? rows.filter(r => r[C.id] === postId)
+    : rows.slice().sort((a,b)=>(b[C.er]||0)-(a[C.er]||0));
+  const body = list.slice(0,40).map(r => {
+    const pname = PLAT[r[C.plat]] || "—";
+    const platMed = median(rows.filter(x=>x[C.plat]===r[C.plat] && x[C.views]>0).map(x=>x[C.er]));
+    const eff = (r[C.er]!=null && platMed) ? (r[C.er]/platMed*100).toFixed(0) : "—";
+    return `<div class="drow">
+      <b>${escapeHtml(r[C.title])}</b>
+      <span>${pname} · ${CONT[r[C.cont]]||"—"} · ${fmtDate(r[C.date])} ${String(r[C.hour]).padStart(2,"0")}:00 · ${CAMP[r[C.camp]]||"—"}</span>
+      <div class="metrics">
+        <span>${fmtInt(r[C.views])} views</span>
+        <span>${fmtInt(r[C.eng])} eng</span>
+        <span>ER ${r[C.er]==null?"—":r[C.er].toFixed(2)+"%"}</span>
+        <span>Efficiency ${eff}</span>
+      </div>
+      <span>${fmtInt(r[C.likes])} likes · ${fmtInt(r[C.comments])} comments · ${fmtInt(r[C.shares])} shares · ${fmtInt(r[C.saves])} saves</span>
+    </div>`;
+  }).join("");
+  document.getElementById("drawer-title").textContent = title;
+  document.getElementById("drawer-sub").textContent = sub || `${list.length} post(s) · ER = engagements ÷ views`;
+  document.getElementById("drawer-body").innerHTML = body || '<div class="empty">No posts.</div>';
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("drawer").setAttribute("aria-hidden","false");
+  document.getElementById("backdrop").classList.add("open");
+}
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+document.getElementById("backdrop").addEventListener("click", closeDrawer);
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawer").setAttribute("aria-hidden","true");
+  document.getElementById("backdrop").classList.remove("open");
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
+</script>
+</body>
+</html>

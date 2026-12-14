@@ -1,0 +1,511 @@
+{
+  "generated_at": "2026-12-07T19:07:11",
+  "window": {
+    "start": "2025-01-01",
+    "end": "2026-12-06"
+  },
+  "rows_in_export": 4269,
+  "data_quality": {
+    "rows_in_export": 4269,
+    "posts_after_dedupe": 4257,
+    "posts_published_analysed": 4185,
+    "posts_quarantined": 72,
+    "quarantine_reasons": {
+      "deleted_post": 26,
+      "duplicate_post_id_rows_removed": 12,
+      "engagement_counters_imputed_as_zero": 28,
+      "engagement_exceeds_views": 8,
+      "invalid_timestamp": 6,
+      "missing_views": 8,
+      "negative_counter": 15,
+      "outside_analysis_window": 9
+    },
+    "zero_reach_posts": 25,
+    "viral_posts": 10,
+    "platform_label_variants_fixed": 383,
+    "content_label_variants_fixed": 212,
+    "posts_with_imputed_counters": 28,
+    "posts_missing_platform": 12,
+    "posts_missing_content": 10
+  },
+  "viral_stats": {
+    "median_log10_views": 4.6121,
+    "mad_log10_views": 0.3097,
+    "robust_scale": 0.4592,
+    "threshold": 3.5
+  },
+  "headline": {
+    "posts_analysed": 4185,
+    "total_views": 317651385,
+    "total_engagements": 32166020,
+    "pooled_er_pct": 10.1262,
+    "pooled_er_pct_ex_viral": 9.4448,
+    "median_er_pct_ex_viral": 6.7556,
+    "viral_share_of_views_pct": 14.15,
+    "amplification_rate_pct": 0.8353,
+    "follower_conversion_pct": 0.1104
+  },
+  "best_posting_day": "Sun",
+  "best_posting_hour": "21:00",
+  "dow_ranking": [
+    {
+      "day_abbr": "Mon",
+      "posts": 533,
+      "views": 34647947.0,
+      "engagements": 2943729.0,
+      "median_er": 6.194584944956858,
+      "pooled_er_pct": 8.496113781286954
+    },
+    {
+      "day_abbr": "Tue",
+      "posts": 534,
+      "views": 33070105.0,
+      "engagements": 2930115.0,
+      "median_er": 6.504063492103735,
+      "pooled_er_pct": 8.860313567193089
+    },
+    {
+      "day_abbr": "Wed",
+      "posts": 537,
+      "views": 34195135.0,
+      "engagements": 3147611.0,
+      "median_er": 6.536403814840661,
+      "pooled_er_pct": 9.204850339090633
+    },
+    {
+      "day_abbr": "Thu",
+      "posts": 531,
+      "views": 32767076.0,
+      "engagements": 2973429.0,
+      "median_er": 6.302096599942029,
+      "pooled_er_pct": 9.0744410639509
+    },
+    {
+      "day_abbr": "Fri",
+      "posts": 542,
+      "views": 37141492.0,
+      "engagements": 3600605.0,
+      "median_er": 7.0313295675936756,
+      "pooled_er_pct": 9.694292841009187
+    },
+    {
+      "day_abbr": "Sat",
+      "posts": 743,
+      "views": 51854911.0,
+      "engagements": 5121779.0,
+      "median_er": 7.074422761186275,
+      "pooled_er_pct": 9.877133913121556
+    },
+    {
+      "day_abbr": "Sun",
+      "posts": 730,
+      "views": 49033301.0,
+      "engagements": 5039568.0,
+      "median_er": 7.251432906329923,
+      "pooled_er_pct": 10.277847701911808
+    }
+  ],
+  "hour_ranking": [
+    {
+      "hour_label": "21:00",
+      "posts": 572,
+      "views": 38259641.0,
+      "engagements": 3808016.0,
+      "median_er": 7.310246952914802,
+      "pooled_er_pct": 9.953088686848892
+    },
+    {
+      "hour_label": "18:00",
+      "posts": 469,
+      "views": 32346597.0,
+      "engagements": 3208952.0,
+      "median_er": 6.729580607230077,
+      "pooled_er_pct": 9.920524251747409
+    },
+    {
+      "hour_label": "20:00",
+      "posts": 686,
+      "views": 50925390.0,
+      "engagements": 4912344.0,
+      "median_er": 7.347915129410481,
+      "pooled_er_pct": 9.646158821758654
+    },
+    {
+      "hour_label": "12:00",
+      "posts": 266,
+      "views": 17169544.0,
+      "engagements": 1651085.0,
+      "median_er": 6.8558532358434325,
+      "pooled_er_pct": 9.616359059972705
+    },
+    {
+      "hour_label": "19:00",
+      "posts": 607,
+      "views": 44302310.0,
+      "engagements": 4218882.0,
+      "median_er": 6.74901039699095,
+      "pooled_er_pct": 9.522939097306663
+    },
+    {
+      "hour_label": "09:00",
+      "posts": 122,
+      "views": 6805745.0,
+      "engagements": 632770.0,
+      "median_er": 5.886520184432898,
+      "pooled_er_pct": 9.297586083522082
+    },
+    {
+      "hour_label": "22:00",
+      "posts": 298,
+      "views": 17189836.0,
+      "engagements": 1579182.0,
+      "median_er": 6.610134434858745,
+      "pooled_er_pct": 9.186719407910582
+    },
+    {
+      "hour_label": "13:00",
+      "posts": 175,
+      "views": 10057085.0,
+      "engagements": 917981.0,
+      "median_er": 6.555326533128975,
+      "pooled_er_pct": 9.12770449886821
+    },
+    {
+      "hour_label": "17:00",
+      "posts": 322,
+      "views": 19673341.0,
+      "engagements": 1766959.0,
+      "median_er": 6.368065068391354,
+      "pooled_er_pct": 8.981489214262082
+    },
+    {
+      "hour_label": "23:00",
+      "posts": 163,
+      "views": 9861895.0,
+      "engagements": 868012.0,
+      "median_er": 6.482664007112201,
+      "pooled_er_pct": 8.801675540045803
+    },
+    {
+      "hour_label": "11:00",
+      "posts": 167,
+      "views": 8655013.0,
+      "engagements": 757148.0,
+      "median_er": 6.767411300919843,
+      "pooled_er_pct": 8.74808622471162
+    },
+    {
+      "hour_label": "16:00",
+      "posts": 171,
+      "views": 10916774.0,
+      "engagements": 904209.0,
+      "median_er": 6.3045003508068564,
+      "pooled_er_pct": 8.282749097856199
+    },
+    {
+      "hour_label": "10:00",
+      "posts": 132,
+      "views": 6546796.0,
+      "engagements": 531296.0,
+      "median_er": 5.961186028234292,
+      "pooled_er_pct": 8.115359024475485
+    }
+  ],
+  "content_ranking": [
+    {
+      "content_type": "Meme & Reaction",
+      "posts": 607,
+      "views": 36901693.0,
+      "engagements": 5104331.0,
+      "median_er": 10.51394810164826,
+      "pooled_er_pct": 13.832240705053831
+    },
+    {
+      "content_type": "Fan Poll",
+      "posts": 617,
+      "views": 32066430.0,
+      "engagements": 3609526.0,
+      "median_er": 8.738441023857145,
+      "pooled_er_pct": 11.25640116470714
+    },
+    {
+      "content_type": "Match Highlight",
+      "posts": 708,
+      "views": 58026994.0,
+      "engagements": 6168094.0,
+      "median_er": 8.122261708939565,
+      "pooled_er_pct": 10.629697619697481
+    },
+    {
+      "content_type": "Behind the Scenes",
+      "posts": 510,
+      "views": 36764773.0,
+      "engagements": 3394155.0,
+      "median_er": 7.162171040919877,
+      "pooled_er_pct": 9.23208474590609
+    },
+    {
+      "content_type": "Podcast Clip",
+      "posts": 474,
+      "views": 24538873.0,
+      "engagements": 1981701.0,
+      "median_er": 6.366134667443023,
+      "pooled_er_pct": 8.075762077581967
+    },
+    {
+      "content_type": "Player Interview",
+      "posts": 597,
+      "views": 37040964.0,
+      "engagements": 2624799.0,
+      "median_er": 5.0957979808152265,
+      "pooled_er_pct": 7.086205963754074
+    },
+    {
+      "content_type": "Match Preview",
+      "posts": 627,
+      "views": 46510325.0,
+      "engagements": 2792022.0,
+      "median_er": 4.647990501932452,
+      "pooled_er_pct": 6.003015459470559
+    }
+  ],
+  "platform_ranking": [
+    {
+      "platform": "TikTok",
+      "posts": 1023,
+      "views": 152435109.0,
+      "engagements": 16949076.0,
+      "median_er": 10.473295241031769,
+      "pooled_er_pct": 11.118879443973762
+    },
+    {
+      "platform": "Instagram",
+      "posts": 1242,
+      "views": 69220909.0,
+      "engagements": 5601132.0,
+      "median_er": 7.5417223173413355,
+      "pooled_er_pct": 8.091676461515407
+    },
+    {
+      "platform": "YouTube",
+      "posts": 1037,
+      "views": 41283279.0,
+      "engagements": 2866933.0,
+      "median_er": 6.172224677693461,
+      "pooled_er_pct": 6.944538005326563
+    },
+    {
+      "platform": "X",
+      "posts": 836,
+      "views": 9095434.0,
+      "engagements": 280294.0,
+      "median_er": 2.5345044615234746,
+      "pooled_er_pct": 3.0817001145849665
+    }
+  ],
+  "campaign_ranking": [
+    {
+      "campaign": "Playoffs",
+      "posts": 716,
+      "views": 48637658.0,
+      "engagements": 5003213.0,
+      "median_er": 7.363423494845007,
+      "pooled_er_pct": 10.286706239021624
+    },
+    {
+      "campaign": "Always-On",
+      "posts": 1144,
+      "views": 74745410.0,
+      "engagements": 7024775.0,
+      "median_er": 6.730969789098802,
+      "pooled_er_pct": 9.398269405439077
+    },
+    {
+      "campaign": "Transfer Window",
+      "posts": 1387,
+      "views": 92052515.0,
+      "engagements": 8650492.0,
+      "median_er": 6.761316610428471,
+      "pooled_er_pct": 9.397344548380888
+    },
+    {
+      "campaign": "Awards Night",
+      "posts": 161,
+      "views": 11657970.0,
+      "engagements": 1072162.0,
+      "median_er": 6.548218701346277,
+      "pooled_er_pct": 9.19681556909136
+    },
+    {
+      "campaign": "Season Launch",
+      "posts": 742,
+      "views": 45616414.0,
+      "engagements": 4006194.0,
+      "median_er": 6.1742588514338745,
+      "pooled_er_pct": 8.782351896402904
+    }
+  ],
+  "monthly": [
+    {
+      "year_month": "2025-01",
+      "posts": 177,
+      "views": 11291135.0,
+      "engagements": 1039117.0,
+      "pooled_er_pct": 9.202945496621908
+    },
+    {
+      "year_month": "2025-02",
+      "posts": 167,
+      "views": 10139904.0,
+      "engagements": 964391.0,
+      "pooled_er_pct": 9.510849412381024
+    },
+    {
+      "year_month": "2025-03",
+      "posts": 188,
+      "views": 13138955.0,
+      "engagements": 1262962.0,
+      "pooled_er_pct": 9.612347405101852
+    },
+    {
+      "year_month": "2025-04",
+      "posts": 185,
+      "views": 13997503.0,
+      "engagements": 1470103.0,
+      "pooled_er_pct": 10.502608929606945
+    },
+    {
+      "year_month": "2025-05",
+      "posts": 176,
+      "views": 12508302.0,
+      "engagements": 1272884.0,
+      "pooled_er_pct": 10.176313299758831
+    },
+    {
+      "year_month": "2025-06",
+      "posts": 171,
+      "views": 12251597.0,
+      "engagements": 1182072.0,
+      "pooled_er_pct": 9.648309522423892
+    },
+    {
+      "year_month": "2025-07",
+      "posts": 182,
+      "views": 13203792.0,
+      "engagements": 1235615.0,
+      "pooled_er_pct": 9.358031389770453
+    },
+    {
+      "year_month": "2025-08",
+      "posts": 195,
+      "views": 11825697.0,
+      "engagements": 1018850.0,
+      "pooled_er_pct": 8.615559827044445
+    },
+    {
+      "year_month": "2025-09",
+      "posts": 174,
+      "views": 10836509.0,
+      "engagements": 908577.0,
+      "pooled_er_pct": 8.38440682326753
+    },
+    {
+      "year_month": "2025-10",
+      "posts": 177,
+      "views": 12176324.0,
+      "engagements": 1113783.0,
+      "pooled_er_pct": 9.147120263882597
+    },
+    {
+      "year_month": "2025-11",
+      "posts": 180,
+      "views": 12161359.0,
+      "engagements": 1039648.0,
+      "pooled_er_pct": 8.548781431417328
+    },
+    {
+      "year_month": "2025-12",
+      "posts": 190,
+      "views": 11096085.0,
+      "engagements": 1045453.0,
+      "pooled_er_pct": 9.421818596378813
+    },
+    {
+      "year_month": "2026-01",
+      "posts": 179,
+      "views": 10614361.0,
+      "engagements": 983456.0,
+      "pooled_er_pct": 9.265334013041388
+    },
+    {
+      "year_month": "2026-02",
+      "posts": 159,
+      "views": 12074391.0,
+      "engagements": 1190493.0,
+      "pooled_er_pct": 9.859652548936008
+    },
+    {
+      "year_month": "2026-03",
+      "posts": 195,
+      "views": 13053442.0,
+      "engagements": 1302712.0,
+      "pooled_er_pct": 9.979835203619093
+    },
+    {
+      "year_month": "2026-04",
+      "posts": 174,
+      "views": 11644191.0,
+      "engagements": 1214996.0,
+      "pooled_er_pct": 10.434353060680642
+    },
+    {
+      "year_month": "2026-05",
+      "posts": 181,
+      "views": 10487662.0,
+      "engagements": 1045230.0,
+      "pooled_er_pct": 9.966282284840986
+    },
+    {
+      "year_month": "2026-06",
+      "posts": 180,
+      "views": 12310847.0,
+      "engagements": 1132635.0,
+      "pooled_er_pct": 9.200301165305685
+    },
+    {
+      "year_month": "2026-07",
+      "posts": 172,
+      "views": 10166488.0,
+      "engagements": 922713.0,
+      "pooled_er_pct": 9.076025073752115
+    },
+    {
+      "year_month": "2026-08",
+      "posts": 188,
+      "views": 10923208.0,
+      "engagements": 970747.0,
+      "pooled_er_pct": 8.887013778369871
+    },
+    {
+      "year_month": "2026-09",
+      "posts": 185,
+      "views": 12031000.0,
+      "engagements": 1108020.0,
+      "pooled_er_pct": 9.209708253677999
+    },
+    {
+      "year_month": "2026-10",
+      "posts": 189,
+      "views": 10862798.0,
+      "engagements": 991938.0,
+      "pooled_er_pct": 9.131514734969755
+    },
+    {
+      "year_month": "2026-11",
+      "posts": 186,
+      "views": 13914417.0,
+      "engagements": 1340441.0,
+      "pooled_er_pct": 9.63346865341178
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+post_id,published_at_raw,platform_raw,content_type_raw,views_raw,likes_raw,quarantine_reason
+APX-00049,09/01/2025 22:13,YouTube,Meme & Reaction,34725.0,2307.0,deleted_post
+APX-00109,2025-01-19T19:40:00,TikTok,Behind the Scenes,70.0,5606.0,engagement_exceeds_views
+APX-00404,2025-03-10T20:49:00,TikTok,Fan Poll,137925.0,12525.0,negative_counter
+APX-00584,2025-04-08 17:57:00,TikTok,Fan Poll,104702.0,10528.0,deleted_post
+APX-00649,2025-04-18 12:31:00,YouTube,Fan Poll,53.0,2937.0,engagement_exceeds_views
+APX-00690,2025-04-31 20:00,Tik Tok,Meme & Reaction,181679.0,19994.0,invalid_timestamp
+APX-00692,2024-05-14T21:00:00,youtube,Match Highlight,58977.0,4842.0,outside_analysis_window
+APX-00752,2025-05-04T22:13:00,TikTok,Behind the Scenes,35.0,23091.0,engagement_exceeds_views
+APX-00824,31/02/2026 19:00,Tik Tok,Meme & Reaction,284694.0,50376.0,invalid_timestamp
+APX-00851,2025-05-22 23:00:00,X,Player Interview,19069.0,303.0,deleted_post
+APX-00862,2025-05-24T18:46:00,Instagram,Match Preview,24.0,2495.0,engagement_exceeds_views
+APX-00934,2025-06-05T09:29:00,X,Match Preview,5659.0,-182.0,negative_counter
+APX-00978,13/06/2025 17:00,X,Player Interview,9241.0,-239.0,negative_counter
+APX-01005,2027-02-11T09:00:00,tiktok,Match Preview,137967.0,9596.0,outside_analysis_window
+APX-01032,22/06/2025 21:15,X,Behind the Scenes,8179.0,185.0,deleted_post
+APX-01051,2025/06/24 12:19:00,Instagram,Player Interview,59669.0,2394.0,deleted_post
+APX-01105,2025-07-03T16:14:00,YouTube,Fan Poll,,1353.0,missing_views
+APX-01140,2025-07-09T17:59:00,TikTok,Match Highlight,220346.0,15469.0,deleted_post
+APX-01205,2025-07-20T17:10:00,Instagram,Meme & Reaction,158741.0,12395.0,deleted_post
+APX-01273,2025-07-31T18:06:00,Instagram,Meme & Reaction,68928.0,5348.0,negative_counter
+APX-01289,2025-08-03T23:16:00,TikTok,Fan Poll,137727.0,11011.0,deleted_post
+APX-01292,2025/08/03 13:32:00,Instagram,Fan Poll,20809.0,1494.0,negative_counter
+APX-01350,2025-08-12 20:40:00,YouTube,Meme & Reaction,65446.0,3498.0,deleted_post
+APX-01500,05/09/2025 23:35,YouTube,Player Interview,64.0,1389.0,engagement_exceeds_views
+APX-01506,06/09/2025 23:05,TikTok,Player Interview,30.0,7872.0,engagement_exceeds_views
+APX-01528,10/09/2025 19:52,YouTube,Match Highlight,51360.0,3128.0,negative_counter
+APX-01552,2027-01-05 18:00:00,Instagram ,Podcast Clip,13836.0,929.0,outside_analysis_window
+APX-01577,18/09/2025 22:36,TikTok,Fan Poll,,8849.0,missing_views
+APX-01675,04/10/2025 18:35,Instagram,Fan Poll,34232.0,1734.0,negative_counter
+APX-01769,2025-10-19 23:22:00,X,Match Highlight,,87.0,missing_views
+APX-01873,2025-11-07 13:59:00,Instagram,Match Preview,26492.0,730.0,deleted_post
+APX-01922,2025-11-15 19:43:00,YouTube,Match Highlight,58.0,3548.0,engagement_exceeds_views
+APX-01990,26/11/2025 20:41,Instagram,Behind the Scenes,,4305.0,missing_views
+APX-02003,29/11/2025 21:58,X,Fan Poll,7702.0,188.0,deleted_post
+APX-02028,2025-12-02 12:42:00,YouTube,Fan Poll,54382.0,-169.0,negative_counter
+APX-02032,2025-12-03T16:07:00,Instagram,Fan Poll,82292.0,4447.0,deleted_post
+APX-02078,2025-12-11T18:59:00,TikTok,Player Interview,,8082.0,missing_views
+APX-02294,2026-01-14 13:12:00,Instagram,Behind the Scenes,28568.0,1997.0,negative_counter
+APX-02324,20/01/2026 12:52,TikTok,Player Interview,125459.0,7665.0,deleted_post
+APX-02341,22/01/2026 19:23,YouTube,Player Interview,34695.0,-97.0,negative_counter
+APX-02359,2026-01-25T21:10:00,X,Fan Poll,6078.0,-227.0,negative_counter
+APX-02361,2026-01-25 12:39:00,X,Match Highlight,16007.0,499.0,deleted_post
+APX-02425,2026-02-05 17:48:00,Instagram,Meme & Reaction,,2115.0,missing_views
+APX-02469,2026-13-04 10:00,tiktok,Match Highlight,308889.0,40038.0,invalid_timestamp
+APX-02514,2026-02-21 13:20:00,Instagram,Match Preview,63538.0,3263.0,deleted_post
+APX-02658,2024/08/08 20:00:00,youtube,Fan Poll,16476.0,1444.0,outside_analysis_window
+APX-02793,2026-04-06 18:10:00,Instagram,Podcast Clip,51659.0,1775.0,deleted_post
+APX-02848,15/04/2026 20:27,YouTube,Match Highlight,55040.0,-79.0,negative_counter
+APX-02850,2026-04-15 21:33:00,Instagram,Behind the Scenes,43515.0,2941.0,deleted_post
+APX-02851,2023-01-20 12:30:00,Tik Tok,Match Highlight,257909.0,28019.0,outside_analysis_window
+APX-02884,21/04/2026 20:57,TikTok,Podcast Clip,65.0,4873.0,engagement_exceeds_views
+APX-02946,01/05/2026 12:04,YouTube,Fan Poll,8342.0,541.0,deleted_post
+APX-03088,2026/05/25 23:45:00,YouTube,Player Interview,24038.0,-226.0,negative_counter
+APX-03160,2026/06/06 19:10:00,Instagram,Player Interview,120915.0,-218.0,negative_counter
+APX-03164,2026-06-06 20:43:00,Instagram,Match Preview,26806.0,1194.0,negative_counter
+APX-03226,2026/06/16 22:46:00,YouTube,Fan Poll,20028.0,747.0,deleted_post
+APX-03259,0000-00-00 00:00:00,Youtube,Behind the Scenes,32157.0,1007.0,invalid_timestamp
+APX-03262,2026-06-22T17:39:00,X,Behind the Scenes,,137.0,missing_views
+APX-03294,2026-06-27 13:38:00,X,Behind the Scenes,11768.0,188.0,deleted_post
+APX-03325,,instagram,Match Highlight,121892.0,6650.0,invalid_timestamp
+APX-03398,2026-07-16T13:40:00,YouTube,Match Highlight,19834.0,1190.0,deleted_post
+APX-03457,2027-06-01 10:00:00,insta,Podcast Clip,90741.0,4050.0,outside_analysis_window
+APX-03548,2026-08-08T16:15:00,Instagram,Podcast Clip,45950.0,1829.0,deleted_post
+APX-03556,2023-11-02T18:00:00,tiktok,Match Preview,153022.0,6092.0,outside_analysis_window
+APX-03557,not-a-date,Tik Tok,Meme & Reaction,215680.0,19086.0,invalid_timestamp
+APX-03571,13/08/2026 21:46,TikTok,Match Highlight,142545.0,13469.0,deleted_post
+APX-03758,2026-09-13 10:14:00,YouTube,Fan Poll,11689.0,688.0,deleted_post
+APX-03825,2023-11-11T11:00:00,insta,Match Preview,128962.0,3204.0,outside_analysis_window
+APX-03834,2026/09/24 21:30:00,TikTok,Match Preview,264499.0,13019.0,deleted_post
+APX-03895,2026-10-04 19:59:00,Instagram,Behind the Scenes,23324.0,1606.0,deleted_post
+APX-04002,2026-10-20T21:48:00,YouTube,Player Interview,,1396.0,missing_views
+APX-04010,2024-12-31T23:00:00,insta,Fan Poll,74207.0,3802.0,outside_analysis_window
